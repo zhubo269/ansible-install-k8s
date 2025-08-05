@@ -16,8 +16,12 @@
     regexp: ".*swap"
     line: ""
 
-- name: 即时生效
-  shell: setenforce 0 ; swapoff -a
+- name: 即时禁用SELinux
+  shell: setenforce 0
+  ignore_errors: yes
+
+- name: 即时禁用swap
+  shell: swapoff -a
 
 - name: 拷贝时区
   copy: src=/usr/share/zoneinfo/Asia/Shanghai dest=/etc/localtime
